@@ -1,3 +1,83 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:245896bfe1fd67673ee280222a47b96e36411dbf05c19f996685339d7d97c28f
-size 2914
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<OePVTarifDB xmlns="http://husst.de/Tarifpersonaldaten-1_35"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+  xsi:schemaLocation="http://husst.de/Tarifpersonaldaten-1_35 D:/HN/EclipseWSLuna/Smart.Doku/Datenstrukturen/Tarifpersonaldaten/HuSST/Tarifpersonaldaten1_35.xsd">
+	<Inhalt>
+		<Testdaten>0</Testdaten>
+		<Erstellungsdatum>2015-07-15T20:04:53Z</Erstellungsdatum>
+		<Lieferant>krauth technology GmbH, Eberbach</Lieferant>
+		<Kommentar>TEdit.exe Prj: NETI Build: 1.241.241.7652| Benutzer:
+			Krauth| Generierung vom: 15.07.2015 20:04:53| Device: AK0333| UNr: 1
+		</Kommentar>
+		<ID_Inhaltsversion>9</ID_Inhaltsversion>
+	</Inhalt>
+	<VersionStruktur>
+		<VersionMajor>1</VersionMajor>
+		<VersionMinor>35</VersionMinor>
+		<Aenderungsdatum>2014-10-24T00:00:00Z</Aenderungsdatum>
+		<Aenderungsautor>Neubauer (kt)</Aenderungsautor>
+	</VersionStruktur>
+	<Zeitraeume>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ZeitraumVon>2010-01-01T00:00:00Z</ZeitraumVon>
+		<ZeitraumBis>2050-12-31T00:00:00Z</ZeitraumBis>
+		<HauptZeitraumNr>1</HauptZeitraumNr>
+		<SubZeitraumNr>1</SubZeitraumNr>
+	</Zeitraeume>
+	<Sortenklassen>
+		<ID_Sortenklasse>2</ID_Sortenklasse>
+		<Bezeichnung>Einzel Festpreis</Bezeichnung>
+	</Sortenklassen>
+	<Waehrungen>
+		<ID_Waehrungscode>EUR</ID_Waehrungscode>
+		<Bezeichnung>EUR</Bezeichnung>
+	</Waehrungen>
+	<Preisspalten>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ID_PreisSpalte>1</ID_PreisSpalte>
+		<ID_Waehrungscode>EUR</ID_Waehrungscode>
+		<ID_Preisspaltenkennung></ID_Preisspaltenkennung>
+		<Bezeichnung>Euro</Bezeichnung>
+		<BezeichnungKurz>EUR</BezeichnungKurz>
+	</Preisspalten>
+
+	<Tarifgebiete>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ID_TarifGebiet>1</ID_TarifGebiet>
+		<BezeichnungKurz>mlw</BezeichnungKurz>
+		<BezeichnungLang>MyLitleWorld</BezeichnungLang>
+	</Tarifgebiete>
+	<Preisstufen>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ID_TarifGebiet>1</ID_TarifGebiet>
+		<ID_PreisStufe>1</ID_PreisStufe>
+		<ID_Schluesselwert>hwf</ID_Schluesselwert>
+		<BezeichnungKurz>Fest</BezeichnungKurz>
+		<BezeichnungLang>Festpreis</BezeichnungLang>
+	</Preisstufen>
+	<Sorten>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ID_Sorte>1</ID_Sorte>
+		<ID_TarifGebiet>1</ID_TarifGebiet>
+		<ID_Sortenklasse>2</ID_Sortenklasse>
+		<SorteTarifgeber>mlw/1</SorteTarifgeber>
+		<BezeichnungKurz>hello World</BezeichnungKurz>
+		<BezeichnungLang>hello World</BezeichnungLang>
+		<Layout>EinzelFest.xml</Layout>
+		<Mindestpersonenanzahl>1</Mindestpersonenanzahl>
+		<Hoechstpersonenanzahl>99</Hoechstpersonenanzahl>
+	</Sorten>
+	<Preise>
+		<ID_Zeitraum>1</ID_Zeitraum>
+		<ID_Sorte>1</ID_Sorte>
+		<ID_TarifGebiet>1</ID_TarifGebiet>
+		<ID_PreisStufe>1</ID_PreisStufe>
+		<ID_PreisSpalte>1</ID_PreisSpalte>
+		<Preis>750</Preis>
+		<TarifgeberProduktNr>mlw/1-1</TarifgeberProduktNr>
+		<ID_MwSt>1</ID_MwSt>
+		<GueltigRegel></GueltigRegel>
+		<GueltigParam></GueltigParam>
+		<GueltigText></GueltigText>
+	</Preise>
+</OePVTarifDB>
