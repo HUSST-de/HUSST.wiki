@@ -1,6 +1,6 @@
 # Husst Dokumente
 
-* [Ausschreibungsunterstütung](Ausschreibungsunterstuetzung)
+* [Ausschreibungsunterstützung](Ausschreibungsunterstützung)
 
 ## Aus dem Source Forge Reposetory:
 
