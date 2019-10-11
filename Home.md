@@ -1,5 +1,7 @@
 # Husst Dokumente
 
+* [Ausschreibungsunterstütung](Ausschreibungsunterstuetzung)
+
 ## Aus dem Source Forge Reposetory:
 
 * [2017 05 HUSST 3.0 - Stand der Arbeiten.pdf](Dokumente%20von%20SourceForge/2017%2005%20HUSST%203.0%20-%20Stand%20der%20Arbeiten.pdf)
