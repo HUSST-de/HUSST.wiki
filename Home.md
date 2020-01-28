@@ -2,7 +2,7 @@
 
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 
-## Aus dem Source Forge Reposetory:
+## Aus dem Source Forge Repository:
 
 * [2017 05 HUSST 3.0 - Stand der Arbeiten.pdf](Dokumente%20von%20SourceForge/2017%2005%20HUSST%203.0%20-%20Stand%20der%20Arbeiten.pdf)
 * [2017 05 HUSST Einfuehrung 2017.pdf](Dokumente%20von%20SourceForge/2017%2005%20HUSST%20Einfuehrung%202017.pdf)
