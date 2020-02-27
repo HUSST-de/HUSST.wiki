@@ -2,6 +2,21 @@
 
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 
+## HUSST Beratertag zur Version 3.0 
+Durchgeführt am 13.02.2020 in Cloppenburg
+
+* [1. Motivation HUSST 3.0](20200213_Beratertag/1.%20Motivation%20HUSST%203.0.pdf)
+* [2. Tarifversorgung](20200213_Beratertag/2.%20Tarifversorgung.pdf)
+* [3. Ergebnisdaten](20200213_Beratertag/3.%20Ergebnisdaten.pdf)
+* [4. Dokumentation HUSST 3.0](20200213_Beratertag/4.%20Dokumentation%20HUSST%203.0.pdf)
+* [5. HUSST deutschlandweit](20200213_Beratertag/5.%20HUSST%20deutschlandweit.pdf)
+* [6. Multimodale Mobilität mit HUSST](20200213_Beratertag/6.%20Multimodale%20Mobilität%20mit%20HUSST.pdf)
+* [7. Herstellerübergreifend](20200213_Beratertag/7.%20Herstellerübergreifend.pdf)
+* [8. Tarifabbildung](20200213_Beratertag/8.%20Tarifabbildung.pdf)
+* [9. Tarife](20200213_Beratertag/9.%20Tarife.pdf)
+* [10. HUSST beim DG](20200213_Beratertag/10.%20HUSST%20beim%20DG.pdf)
+* [11. HUSST PKM](20200213_Beratertag/11.%20HUSST%20PKM.pdf)
+
 ## Aus dem Source Forge Repository:
 
 * [2017 05 HUSST 3.0 - Stand der Arbeiten.pdf](Dokumente%20von%20SourceForge/2017%2005%20HUSST%203.0%20-%20Stand%20der%20Arbeiten.pdf)
