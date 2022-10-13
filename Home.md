@@ -1,6 +1,10 @@
 # Husst Dokumente
 
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
+## HUSST Arbeitstreffen Technik
+Durchgeführt am 13.10.2022 in Heidelberg
+* [1. Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs](https://github.com/HUSST-de/HUSST/files/9778872/Husst-AG-Technik.2022-10-13.md)
+
 
 ## HUSST Beratertag zur Version 3.0 
 Durchgeführt am 13.02.2020 in Cloppenburg
