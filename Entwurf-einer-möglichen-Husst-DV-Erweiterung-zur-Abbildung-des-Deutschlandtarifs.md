@@ -18,6 +18,9 @@ die Abbildung, die Amcon dazu verwendet hat.
   
   
 *Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs - ER-Diagramm*
+
+![Husst-AG-Technik 2022-10-13](https://user-images.githubusercontent.com/28151942/195658682-8e86490e-9bca-4ad7-9bbd-43c6e6045c38.png)
+
 ```
 @startuml
   '!include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
