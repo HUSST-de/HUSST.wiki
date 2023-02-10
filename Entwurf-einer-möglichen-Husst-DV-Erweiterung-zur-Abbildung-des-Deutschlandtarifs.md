@@ -41,6 +41,17 @@ Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 
 ![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/218120357-3cda4c38-e003-46de-968b-4ddc9ccf8616.png)
 
+### Alternative 1 - konsequent mit Tarifstrecken Prefix
+![Husst-AG-Technik 2023-02-10 alt-1](https://user-images.githubusercontent.com/28151942/218166918-f06796ef-3217-417f-ae3a-7f3d29744e58.png)
+
+
+### Alternative 2 - konsequent mit TStrecken Prefix
+Diese Variante auch ohne ID_Tarifgebiet in 
+* TStreckengleichstellungTarifart
+* TStreckenzuordnung
+![Husst-AG-Technik 2023-02-10 alt-2](https://user-images.githubusercontent.com/28151942/218166909-83e84adf-4e43-4c44-abd3-64f0cb9ffe18.png)
+
+
 ```
 @startuml
   !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
