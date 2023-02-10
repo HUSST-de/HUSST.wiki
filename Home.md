@@ -3,7 +3,7 @@
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 ## HUSST Arbeitstreffen Technik
 ### 10.02.2023 in Cloppenburg
-* [[V2-Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs]]
+* [[Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs]]
 ### 13.10.2022 in Heidelberg
 * [[Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs]]
 
