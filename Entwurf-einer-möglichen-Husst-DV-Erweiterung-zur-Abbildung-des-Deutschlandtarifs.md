@@ -1,32 +1,52 @@
-# Husst Arbeitsgruppe Technik - Arbeitstreffen 13.10.2022 - Heidelberg
+# Husst Arbeitsgruppe Technik - Arbeitstreffen 10.02.2023 - Cloppenburg / 13.10.2022 - Heidelberg
 Thema: Abbildung Deutschlandtarif 
 ## Vorstellung DTV Abbildung Amcon
 Fabian stellt die wesentlichen Herausforderungen des DTV vor und 
 die Abbildung, die Amcon dazu verwendet hat.
 
-## Entwurf einer möglichen Husst-DV Erweiterung
+## Entwurf einer Husst-DV Erweiterung
 * eigene Wegermittlung über ein Streckenmodell in Abgrenzung zum bisherigen Relationenmodell
-* neben dem Relationscode erhält der Ortspunkt zusätzlich einen Streckencode, beide sind/werden optional
-* Grundentfernung, Streckenentfernung und NE-Strecken werden alle über die Entity Streck abgebildet.
+* das Streckenmodell ist Tarifgebiet bezogen
+* neben dem Relationscode erhält verweist der Ortspunkt optional auf Streckencodes. Je Tarifgebiet auf maximal einen.
+  Der Relationscode wird optional.
+* Grundentfernung, Streckenentfernung und NE-Strecken werden alle über die Entity Strecke abgebildet.
 * Der Bahnhofsstatus (Hast, Ast o. Nast) oder NE-Bahnhof, wird über den Streckencodetyp modelliert.
-  * Frage: Ist der Bahnhofsstatus (Hast, Ast o. Nast) am Streckencode wirklich korrekt, oder sollte er in den Tarifpunkt, 
-    weil er bei mehreren parallelen Streckenmodellen unterschiedlich sein kann?
+* Vertriebseinschränkungen der Strecke wird über die Streckenart abgebildet.
+* Vertriebseinschränkungen durch die Bahnhöfe / Haltepunkte wird über den Streckencodetyp abgebildet.
+
+### Deutschlandtarif - Streckenlogik
+
+![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/218119514-b902e5d8-5d1a-4822-8c55-431b206b494e.png)
+
+## Sortengruppen
+Mit der Husst Standardsortengruppe 1 "Verkaufssortengruppe Relation"
+werden alle Sorten zusammengefasst, die aufgrund von Serviceklasse, Rabattklasse und Fahrgasttyp
+untereinander austauschbar sind. 
+
+## NE-Strecken
+Für NE-Strecken sind andere Tarifarten vorzusehen als für reguläre Strecken.
+Die Sorten für NE-Strecken sind getrennt von den Sorten für reguläre Strecken.
+Reguläre Sorten und NE-Sorten müssen in einer Sortengruppe kombiniert werden.
+Wenn eine Relation über zwei Teilstrecken geht, die nur für unterschiedliche 
+Tarifarten einen Sortentreffer aus der Sortengruppe erzielen, sind die beiden
+Preisanteile zu einem Gesamtpreis zu kombinieren.
+
+Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 
 ## weiteres Vorgehen
-* bis zum nächsten Frühjahr soll die Arbeit an dieser Abbildung ruhen, um besser abzusehen, welche Veränderungen das 
-   49-Euro-Ticket mit sich bringen wird
-  
-  
-*Entwurf einer möglichen Husst-DV Erweiterung zur Abbildung des Deutschlandtarifs - ER-Diagramm*
+* Bis zum A-Treffen Feb 2023 lassen sich keine Veränderungen erkennen, die durch die Einführung des 49-Euro-Tickets auf den DTV zukämen, deshalb haben wir die Arbeit am Modell wieder aufgenommen.
+* Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2 Version gegossen.
 
-![Husst-AG-Technik 2022-10-13](https://user-images.githubusercontent.com/28151942/195658682-8e86490e-9bca-4ad7-9bbd-43c6e6045c38.png)
+## ER-Diagramm
+
+![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/218120357-3cda4c38-e003-46de-968b-4ddc9ccf8616.png)
 
 ```
 @startuml
-  '!include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
+  !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
 
-  title "= Entwurf einer möglichen Husst-DV Erweiterung\nzur Abbildung des Deutschlandtarifs"
-  footer "\n Ergebnis Arbeitstreffen 13.10.2022 - Heidelberg"
+  title "= Husst-DV V3.2\nErweiterung zur Abbildung des Deutschlandtarifs"
+  footer "\n Ergebnis Arbeitstreffen 10.02.2023/13.10.2022 - Husst-AG-Technik.2023-02-10.md"
 
   'handwritten dokumentiert den Entwurfsstatus des aktuellen Vorschlags
   ' Lesbarkeit? skinparam handwritten true
@@ -45,7 +65,6 @@ die Abbildung, die Amcon dazu verwendet hat.
   package Haltestellen {
     entity "Ortspunkt"              as OP {
       ID_Relcode
-      ID_Streckencode
     }
     note top of OP : ID_Relcode war\nbisher ein Pflichtfeld
   }
@@ -93,84 +112,121 @@ die Abbildung, die Amcon dazu verwendet hat.
     }
   }
   
-  package Strecken {
+  package Tarifstrecken {
+	  entity "OrtspunktStreckencode" as OPSC {
+			* ID_Ortspunkt
+      * ID_Streckencode
+      * ID_Tarifgebiet
+		}
+		
     entity "Streckencode"           as SC {
       * ID_Streckencode
-      * ID_Streckencodetyp
       * ID_Tarifpunkt
+      * ID_Tarifgebiet
+        ID_Streckencodetyp
+			---
+			analog zum Relationscode
+			kombiniert einen ID_Streckencode
+			zu einem oder mehreren ID_Tarifpunkten
     }
-    note right of SC::ID_Streckencodetyp
-      hier oder
-      am Tarifpunkt?
-    end note
+
+    entity "Streckenart"  as STRA  #lightblue {
+		  * ID_Streckenart
+			  Bezeichnung
+			--Husst-Type--
+      <size:11><i>1 = keine Sonderverkaufslogik
+			<size:11><i>2 = Strecke nur kombiniert mit ID_Streckenart=1 verkaufbar
+			<size:11><i>3 = nur als Einzelstrecke verkaufbar
+		}
+
+    entity "Streckencodetyp" as SCT #lightblue {
+		  * ID_Streckencodetyp
+			  Bezeichnung
+			--Husst-Type--
+      <size:11><i>1 = HAST Hauptanstoßbahnhof
+			<size:11><i>2 = NAST Nichtanstoßbahnhof
+			<size:11><i>3 = NE-Haltespunkt
+		}
 
     entity "Strecke"                as STR {
       * ID_Strecke
-      * ID_Streckencode_START
-      * ID_Streckencode_ZIEL
+		  * ID_Tarifgebiet
+      * ID_StreckencodeStart
+      * ID_StreckencodeZiel
       * Entfernung
         ID_Streckenvia
+				ID_Streckenart				
     }
     
     entity "Streckenzuordnung"      as STRZ {
       * ID_Strecke
+		  * ID_Tarifgebiet
       * ID_Teilrelation
     }
     
     entity "Gleichstellungstyp"     as GT {
       * ID_Gleichstellungstyp
       * ID_Tarifgebiet
-      * Bezeichnung
+        Bezeichnung
     }
     
     entity "GleichstellungTarifart" as GSTA {
       * ID_Gleichstellungstyp
+		  * ID_Tarifgebiet
       * ID_Tarifart
     }
     
     entity "Gleichstellung"         as GS {
       * ID_Gleichstellung
+		  * ID_Tarifgebiet
       * ID_Streckencode
-      * ID_Streckencode_Gleichstellung
+      * ID_StreckencodeGleichstellung
       * ID_Gleichstellungstyp
       * EntfernungAb
-      * Bezeichnung
+        Bezeichnung
     }
     
     entity "Streckenvias"           as StrV{
       * ID_Streckenvia
-      * Anzeigetext
+		  * ID_Tarifgebiet
+        Anzeigetext
     }
   }
   
   OP        |o--||      RC                   
-  OP        |o--||      SC                   
            
-  RC        }|--|{      TP                   
+  RC        }|--||      TP                   
            
-  R         }|--||      RC                   
-  R         }|--||      RC                   
+  R         ||--|{      RC
+  R         ||--|{      RC
   R         }o--||      Via                   
   R         ||--|{      RZ                   
            
   RZ        }|--||      TR                  
            
   GS        }|--||      GT
-  GS        }|--||      SC
-  GS        }|--||      SC
-  GT        ||--|{      GSTA                  
-  GSTA      }|--||      TA                  
+  GS        }|--||      SC		
+  GS        }|--||      SC		
+  GT        ||--|{      GSTA     
+  GSTA      }|--||      TA     
            
-  STR       ||--||      SC                   
-  STR       ||--||      SC                   
-  STR       }o--|{      StrV                   
+  STR       ||--||      SC             
+  STR       ||--||      SC    
+  STR       }o--||      StrV      
   STR       ||--|{      STRZ                   
            
+  STRA      ||--o{      STR				 
+					 
   STRZ      }|--||      TR                   
            
   TR        }|--||      PST                   
   TR        }|--||      TA                                                                                      
            
   SC        }|--|{      TP                   
+	
+  OPSC      }|--||      OP
+  OPSC      }|--||      SC
+
+  SCT       ||--o{      SC
   
 @enduml
