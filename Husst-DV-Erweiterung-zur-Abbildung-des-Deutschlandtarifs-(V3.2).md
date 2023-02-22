@@ -38,23 +38,20 @@ Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 * Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2 Version gegossen.
 
 ## ER-Diagramm
-
-![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/218120357-3cda4c38-e003-46de-968b-4ddc9ccf8616.png)
+![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/220659102-68124c2c-5312-476a-ab48-c36fc60eb6c4.png)
 
 ### Alternative 1 - konsequent mit Tarifstrecken Prefix
-![Husst-AG-Technik 2023-02-10 alt-1](https://user-images.githubusercontent.com/28151942/218166918-f06796ef-3217-417f-ae3a-7f3d29744e58.png)
-
+![Husst-AG-Technik 2023-02-10 alt-1](https://user-images.githubusercontent.com/28151942/220659239-07dd99b0-da27-4b64-b8df-18dc4abf708b.png)
 
 ### Alternative 2 - konsequent mit TStrecken Prefix
 Diese Variante auch ohne ID_Tarifgebiet in 
 * TStreckengleichstellungTarifart
 * TStreckenzuordnung
-![Husst-AG-Technik 2023-02-10 alt-2](https://user-images.githubusercontent.com/28151942/218166909-83e84adf-4e43-4c44-abd3-64f0cb9ffe18.png)
-
+![Husst-AG-Technik 2023-02-10 alt-2](https://user-images.githubusercontent.com/28151942/220659294-0369e226-f20c-461a-b61a-ca728a34c45d.png)
 
 ```
 @startuml
-  !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
+  ' !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
 
   title "= Husst-DV V3.2\nErweiterung zur Abbildung des Deutschlandtarifs"
   footer "\n Ergebnis Arbeitstreffen 10.02.2023/13.10.2022 - Husst-AG-Technik.2023-02-10.md"
@@ -63,7 +60,7 @@ Diese Variante auch ohne ID_Tarifgebiet in
   ' Lesbarkeit? skinparam handwritten true
 
   skinparam linetype ortho
-  
+  !$SMALLFONTSIZE = 14
 
   /'
   Zero or One 	|o--
@@ -124,56 +121,62 @@ Diese Variante auch ohne ID_Tarifgebiet in
   }
   
   package Tarifstrecken {
-	  entity "OrtspunktStreckencode" as OPSC {
-			* ID_Ortspunkt
-      * ID_Streckencode
-      * ID_Tarifgebiet
-		}
-		
-    entity "Streckencode"           as SC {
-      * ID_Streckencode
-      * ID_Tarifpunkt
-      * ID_Tarifgebiet
-        ID_Streckencodetyp
-			---
-			analog zum Relationscode
-			kombiniert einen ID_Streckencode
-			zu einem oder mehreren ID_Tarifpunkten
-    }
+		together {
+			entity "OrtspunktStreckencode" as OPSC {
+				* ID_Ortspunkt
+				* ID_Streckencode
+				* ID_Tarifgebiet
+			}
+			
+			entity "Streckencode"           as SC {
+				* ID_Streckencode
+				* ID_Tarifpunkt
+				* ID_Tarifgebiet
+					ID_Streckencodetyp
+				---
+				<size:$SMALLFONTSIZE><i>analog zum Relationscode
+				<size:$SMALLFONTSIZE><i>kombiniert einen ID_Streckencode
+				<size:$SMALLFONTSIZE><i>zu einem oder mehreren ID_Tarifpunkten
+			}
 
-    entity "Streckenart"  as STRA  #lightblue {
-		  * ID_Streckenart
-			  Bezeichnung
-			--Husst-Type--
-      <size:11><i>1 = keine Sonderverkaufslogik
-			<size:11><i>2 = Strecke nur kombiniert mit ID_Streckenart=1 verkaufbar
-			<size:11><i>3 = nur als Einzelstrecke verkaufbar
-		}
-
-    entity "Streckencodetyp" as SCT #lightblue {
-		  * ID_Streckencodetyp
-			  Bezeichnung
-			--Husst-Type--
-      <size:11><i>1 = HAST Hauptanstoßbahnhof
-			<size:11><i>2 = NAST Nichtanstoßbahnhof
-			<size:11><i>3 = NE-Haltespunkt
+			entity "DefStreckencodetyp" as SCT #lightblue {
+				* ID_Streckencodetyp
+					Bezeichnung
+				--Husst-Type--
+				<size:$SMALLFONTSIZE><i>1 = HAST Hauptanstoßbahnhof
+				<size:$SMALLFONTSIZE><i>2 = NAST Nichtanstoßbahnhof
+				<size:$SMALLFONTSIZE><i>3 = NE-Haltespunkt
+			}
 		}
 
-    entity "Strecke"                as STR {
-      * ID_Strecke
-		  * ID_Tarifgebiet
-      * ID_StreckencodeStart
-      * ID_StreckencodeZiel
-      * Entfernung
-        ID_Streckenvia
-				ID_Streckenart				
-    }
-    
-    entity "Streckenzuordnung"      as STRZ {
-      * ID_Strecke
-		  * ID_Tarifgebiet
-      * ID_Teilrelation
-    }
+		together {
+			entity "DefStreckenart"  as STRA  #lightblue {
+				* ID_Streckenart
+					Bezeichnung
+				--Husst-Type--
+				<size:$SMALLFONTSIZE><i>1 = keine Sonderverkaufslogik
+				<size:$SMALLFONTSIZE><i>2 = Strecke nur kombiniert 
+				<size:$SMALLFONTSIZE><i>     mit ID_Streckenart=1 verkaufbar
+				<size:$SMALLFONTSIZE><i>3 = nur als Einzelstrecke verkaufbar
+			}
+
+			entity "Strecke"                as STR {
+				* ID_Strecke
+				* ID_Tarifgebiet
+				* ID_StreckencodeStart
+				* ID_StreckencodeZiel
+				* Entfernung
+					' ID_Streckenvia 
+					ID_Via
+					ID_Streckenart				
+			}
+			
+			entity "Streckenzuordnung"      as STRZ {
+				* ID_Strecke
+				* ID_Tarifgebiet
+				* ID_Teilrelation
+			}
+		}	
     
     entity "Gleichstellungstyp"     as GT {
       * ID_Gleichstellungstyp
@@ -197,13 +200,15 @@ Diese Variante auch ohne ID_Tarifgebiet in
         Bezeichnung
     }
     
+		/'
     entity "Streckenvias"           as StrV{
       * ID_Streckenvia
 		  * ID_Tarifgebiet
         Anzeigetext
     }
+		'/
   }
-  
+   
   OP        |o--||      RC                   
            
   RC        }|--||      TP                   
@@ -223,10 +228,11 @@ Diese Variante auch ohne ID_Tarifgebiet in
            
   STR       ||--||      SC             
   STR       ||--||      SC    
-  STR       }o--||      StrV      
+  'STR       }o--||      StrV      
+	STR       }o--||      Via
   STR       ||--|{      STRZ                   
            
-  STRA      ||--o{      STR				 
+	STRA      ||--o{      STR				 
 					 
   STRZ      }|--||      TR                   
            
@@ -235,9 +241,9 @@ Diese Variante auch ohne ID_Tarifgebiet in
            
   SC        }|--|{      TP                   
 	
-  OPSC      }|--||      OP
-  OPSC      }|--||      SC
+	OPSC      }|--||      OP
+	OPSC      }|--||      SC
 
-  SCT       ||--o{      SC
+  SCT				||--o{      SC
   
 @enduml
