@@ -14,9 +14,54 @@ die Abbildung, die Amcon dazu verwendet hat.
 * Vertriebseinschränkungen der Strecke wird über die Streckenart abgebildet.
 * Vertriebseinschränkungen durch die Bahnhöfe / Haltepunkte wird über den Streckencodetyp abgebildet.
 
-### Deutschlandtarif - Streckenlogik
+### Deutschlandtarif: Ermittlung Direkter Weg
+#### erlaubte Teilstreckenkombinationen
+- Ast->Ast
+- NAst->NAst
+- NAst->Ast
+- NAst->Ast->NAst
+- NAst->Ast->Ast->NAst
+- NAst->Ast->Ast
+#### Ermittlungsregeln
+- Aus allen möglichen Kombinationen der erlaubten Teilstreckenkombinationen, ist die kürzeste Entfernung anzubieten.
+- Entweder davor oder danach ist optional eine NE-Bf Verbindung möglich.
+- Ob eine NAst/Ast->NE-Bf  alleine verkaufbar sind, ist an der NE-Bf Strecke definiert
 
-![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/218119514-b902e5d8-5d1a-4822-8c55-431b206b494e.png)
+#### Preisberechnung
+Die <i>Wegstrecke_in_Metern</i> der Preisstufen der einzelnen Teilrelationen werden
+für die gesamte Reiseverbindung zu einer <i>Gesamt-Wegstrecke_in_Metern</i> aufaddiert. 
+Zu dieser <i>Gesamt-Wegstrecke_in_Metern</i> wird als passende Preisstufe diejenige gesucht, 
+deren <i>Wegstrecke_in_Metern</i> exakt gleich oder am wenigsten größer ist, als die
+<i>Gesamt-Wegstrecke_in_Metern</i>.
+
+Ist der <i>Gesamt-Wegstrecke_in_Metern</i> größer als die größte <i>Wegstrecke_in_Metern</i> 
+Angabe einer Preisstufe ist die Verbindung im DTV nicht erlaubt.
+
+### Deutschlandtarif: Via-Verbindungen
+Durch eine aktive Definition von Via-Punkten sind weitere Kombinationen erlaubt.
+Die Ermittlungslogik addiert dazu je Via-Punkt einen weiteren direkten Weg:
+
+  (Start -> ViaPunkt1) + (ViaPunkt1 -> ViaPunkt2) + (ViaPunkt2 -> Ziel)
+
+Es sind maximal drei ViaPunkte im DTV erlaubt.
+
+
+### Beispiele zur Ermittlung des direkten Weges
+
+![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/220987534-e3403ab1-fac4-476a-b170-bc7a4f9cf467.png)
+
+|  direkter Weg | Verbindung   |Grund|
+| ------------ | -------- | -------- |
+| gültig  | NAst-4 -> Ast-1| |
+| gültig  | NAst-4 -> Ast-1| |
+| gültig  | NAst-4 -> Ast-1 -> Ast-3| |
+| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5| |
+| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6| |
+| gültig  | Ast-1 -> Ast-3| |
+| ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt|
+| ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke|
+| ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt|
+
 
 ## Sortengruppen
 Mit der Husst Standardsortengruppe 1 "Verkaufssortengruppe Relation"
@@ -41,9 +86,12 @@ Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 ![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/220659102-68124c2c-5312-476a-ab48-c36fc60eb6c4.png)
 
 ### Alternative 1 - konsequent mit Tarifstrecken Prefix
+**_Hinweis: verworfen_**
 ![Husst-AG-Technik 2023-02-10 alt-1](https://user-images.githubusercontent.com/28151942/220659239-07dd99b0-da27-4b64-b8df-18dc4abf708b.png)
 
 ### Alternative 2 - konsequent mit TStrecken Prefix
+**_Hinweis: verworfen_**
+
 Diese Variante auch ohne ID_Tarifgebiet in 
 * TStreckengleichstellungTarifart
 * TStreckenzuordnung
