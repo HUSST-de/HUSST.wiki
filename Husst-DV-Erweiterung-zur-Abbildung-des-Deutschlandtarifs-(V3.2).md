@@ -53,14 +53,13 @@ Es sind maximal drei ViaPunkte im DTV erlaubt.
 |  direkter Weg | Verbindung   |Grund|
 | ------------ | -------- | -------- |
 | gültig  | NAst-4 -> Ast-1| |
-| gültig  | NAst-4 -> Ast-1| |
 | gültig  | NAst-4 -> Ast-1 -> Ast-3| |
 | gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5| |
 | gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6| |
 | gültig  | Ast-1 -> Ast-3| |
 | ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt|
 | ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke|
-| ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt|
+| ungültig  | Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt|
 
 
 ## Sortengruppen
