@@ -48,7 +48,8 @@ Es sind maximal drei ViaPunkte im DTV erlaubt.
 
 ### Beispiele zur Ermittlung des direkten Weges
 
-![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/220987534-e3403ab1-fac4-476a-b170-bc7a4f9cf467.png)
+![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a0-4c45-8464-0f439754c270.png)
+
 
 |  direkter Weg | Verbindung   |Grund|
 | ------------ | -------- | -------- |
