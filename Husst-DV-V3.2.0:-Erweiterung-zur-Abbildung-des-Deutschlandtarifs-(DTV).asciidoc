@@ -101,7 +101,7 @@ image::https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a
 | gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5|
 | gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6|
 | gültig  | Ast-1 -> Ast-3|
-| gültig? | Ast-1 -> NE-Bf-6| falls NE-Bf-6 eine alleinige Verbindung erlaubt
+| gültig (?) | NAst-7 -> NE-Bf-6| falls NE-Bf-6 eine alleinige Verbindung erlaubt
 | ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt
 | ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke
 | ungültig  | Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt
