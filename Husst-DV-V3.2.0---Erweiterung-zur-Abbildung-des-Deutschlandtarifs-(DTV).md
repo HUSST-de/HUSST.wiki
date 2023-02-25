@@ -101,7 +101,7 @@ Diese Variante auch ohne ID_Tarifgebiet in
 @startuml
   ' !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
 
-  title "= Husst-DV V3.2\nErweiterung zur Abbildung des Deutschlandtarifs"
+  title "= Husst-DV V3.2.0\nErweiterung zur Abbildung des Deutschlandtarifs"
   footer "\n Ergebnis Arbeitstreffen 10.02.2023/13.10.2022 - Husst-AG-Technik.2023-02-10.md"
 
   'handwritten dokumentiert den Entwurfsstatus des aktuellen Vorschlags
