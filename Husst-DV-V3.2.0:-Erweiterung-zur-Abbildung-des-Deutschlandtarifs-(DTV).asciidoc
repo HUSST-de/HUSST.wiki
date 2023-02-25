@@ -149,7 +149,9 @@ image::https://user-images.githubusercontent.com/28151942/220659239-07dd99b0-da2
 [%collapsible]
 ====
 **_Hinweis: verworfen_**
-Diese Variante auch ohne ID_Tarifgebiet in 
+
+Diese Variante auch ohne ID_Tarifgebiet in
+
 * TStreckengleichstellungTarifart
 * TStreckenzuordnung
 
