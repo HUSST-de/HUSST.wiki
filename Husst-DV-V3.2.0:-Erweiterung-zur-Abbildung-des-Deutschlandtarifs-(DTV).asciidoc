@@ -1,43 +1,113 @@
-# Husst Arbeitsgruppe Technik - Arbeitstreffen 10.02.2023 - Cloppenburg / 13.10.2022 - Heidelberg
-Thema: Abbildung Deutschlandtarif 
-## Vorstellung DTV Abbildung Amcon
-Fabian stellt die wesentlichen Herausforderungen des DTV vor und 
-die Abbildung, die Amcon dazu verwendet hat.
+Protokoll von den Arbeitstreffen der AG Technik - 10.02.2023 - Cloppenburg / 13.10.2022 - Heidelberg
 
-## Entwurf einer Husst-DV Erweiterung
+## Thema: Semantische Versionierung
+Die AG-Technik beschließt, für die Version 3 die Versionierungslogik zu einer semantischen Versionierung mit MAJOR.MINOR.PATCH umzustellen.
+Siehe auch https://semver.org/lang/de/[Semantic Versioning 2.0.0] (externer Link).
+
+## Thema: Abbildung Deutschlandtarif / Husst-DV: Tarifstrecken-Erweiterung 
+
+### Ziel
+Erweiterung der Husst-DV zur Abbidlung von streckenbasierten Tarifsystemen. 
+Als Basis dient der Deutschlandtarif (DTV).
+Das Modell soll grundsätzlich auch weitere streckenbasierte Tarifsysteme abbilden können,
+dazu werden aber möglicherweise noch zusätzliche Erweiterungen notwendig werden, weil sich 
+die AG Technik für den konkreten Entwurf auf den DTV konzentriert hat.
+
+### Vorstellung DTV Abbildung Amcon
+
+Fabian Gerst (Amcon) stellt die wesentlichen Herausforderungen des DTV vor und 
+die Abbildung, mit der Amcon diese in einer hauseigenen Husst 2 Erweiterung 
+umgesetzt hat.
+
+### Grundzüge
 * eigene Wegermittlung über ein Streckenmodell in Abgrenzung zum bisherigen Relationenmodell
 * das Streckenmodell ist Tarifgebiet bezogen
-* neben dem Relationscode erhält verweist der Ortspunkt optional auf Streckencodes. Je Tarifgebiet auf maximal einen.
+* neben dem Relationscode verweisen Ortspunkte optional auf Streckencodes. Je Tarifgebiet auf maximal einen.
   Der Relationscode wird optional.
 * Grundentfernung, Streckenentfernung und NE-Strecken werden alle über die Entity Strecke abgebildet.
-* Der Bahnhofsstatus (Hast, Ast o. Nast) oder NE-Bahnhof, wird über den Streckencodetyp modelliert.
-* Vertriebseinschränkungen der Strecke wird über die Streckenart abgebildet.
-* Vertriebseinschränkungen durch die Bahnhöfe / Haltepunkte wird über den Streckencodetyp abgebildet.
+* Der Bahnhofsstatus ([H]Ast, Ast o. Nast) oder NE-Bahnhof, wird über den Streckencodetyp modelliert.
+* Vertriebseinschränkungen durch die Bahnhöfe / Haltepunkte werden über den Streckencodetyp abgebildet.
+* Vertriebseinschränkungen der Strecke werden über die Streckenart abgebildet.
 
-### Deutschlandtarif: Ermittlung Direkter Weg
+### Ermittlung Direkter Weg
+
+#### Übersicht: Bahnhofsstatus
+[cols="1h,4"]
+|====
+|Status|Bedeutung
+
+|Ast 
+|Anschlussbahnhof
+
+|HAst
+|Hauptanschlussbahnhof - für die HUSST Abbildung identisch mit Ast
+
+|NAst
+|Nichtanschlussbahnhof
+
+|NE-Bf
+|NE-Bahnhof - NE=Nichtbundeseigene Eisenbahnen
+|====
+
 #### erlaubte Teilstreckenkombinationen
-- Ast->Ast
-- NAst->NAst
-- NAst->Ast
-- NAst->Ast->NAst
-- NAst->Ast->Ast->NAst
-- NAst->Ast->Ast
+
+[cols="1h,1,1,1"]
+|===
+|Anzahl Teilstrecken ohne NE-Bf |Varianten||
+
+|0
+|NE-Bf->Ast
+|NE-Bf->NAst
+|_wenn NE-Bf eine alleinigen Verkauf erlaubt_
+|1
+|[NE-Bf->] Ast->Ast
+|[NE-Bf->] NAst->NAst
+|[NE-Bf->] NAst->Ast
+|2
+|[NE-Bf->] NAst->Ast->NAst
+|[NE-Bf->] NAst->Ast->Ast
+|
+|3
+|[NE-Bf->] NAst->Ast->Ast->NAst
+|
+|
+|===
+
 #### Ermittlungsregeln
 - Aus allen möglichen Kombinationen der erlaubten Teilstreckenkombinationen, ist die kürzeste Entfernung anzubieten.
 - Entweder davor oder danach ist optional eine NE-Bf Verbindung möglich.
-- Ob eine NAst/Ast->NE-Bf  alleine verkaufbar sind, ist an der NE-Bf Strecke definiert
+- Ob eine NAst/Ast->NE-Bf Teilstrecke alleine verkaufbar ist, ist an der NE-Bf Strecke definiert.
 
 #### Preisberechnung
-Die <i>Wegstrecke_in_Metern</i> der Preisstufen der einzelnen Teilrelationen werden
-für die gesamte Reiseverbindung zu einer <i>Gesamt-Wegstrecke_in_Metern</i> aufaddiert. 
-Zu dieser <i>Gesamt-Wegstrecke_in_Metern</i> wird als passende Preisstufe diejenige gesucht, 
-deren <i>Wegstrecke_in_Metern</i> exakt gleich oder am wenigsten größer ist, als die
-<i>Gesamt-Wegstrecke_in_Metern</i>.
+Die _Wegstrecke_in_Metern_ der Preisstufen der einzelnen Teilrelationen werden
+für die gesamte Reiseverbindung zu einer _Gesamt-Wegstrecke_in_Metern_ aufaddiert. 
+Zu dieser _Gesamt-Wegstrecke_in_Metern_ wird als passende Preisstufe diejenige gesucht, 
+deren _Wegstrecke_in_Metern_ exakt gleich oder am wenigsten größer ist, als die
+_Gesamt-Wegstrecke_in_Metern_.
 
-Ist der <i>Gesamt-Wegstrecke_in_Metern</i> größer als die größte <i>Wegstrecke_in_Metern</i> 
+Ist der _Gesamt-Wegstrecke_in_Metern_ größer als die größte _Wegstrecke_in_Metern_
 Angabe einer Preisstufe ist die Verbindung im DTV nicht erlaubt.
 
-### Deutschlandtarif: Via-Verbindungen
+#### Beispiele zur Ermittlung des direkten Weges
+
+image::https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a0-4c45-8464-0f439754c270.png[Husst-AG-Technik nast ast nest 2023-02-10]
+
+[cols="1,3,3"]
+|===
+| direkter Weg | Verbindung | Grund
+
+| gültig  | NAst-4 -> Ast-1| 
+| gültig  | NAst-4 -> Ast-1 -> Ast-3|
+| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5|
+| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6|
+| gültig  | Ast-1 -> Ast-3|
+| gültig? | Ast-1 -> NE-Bf-6| falls NE-Bf-6 eine alleinige Verbindung erlaubt
+| ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt
+| ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke
+| ungültig  | Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt
+|===
+
+### Via-Verbindungen
 Durch eine aktive Definition von Via-Punkten sind weitere Kombinationen erlaubt.
 Die Ermittlungslogik addiert dazu je Via-Punkt einen weiteren direkten Weg:
 
@@ -45,30 +115,12 @@ Die Ermittlungslogik addiert dazu je Via-Punkt einen weiteren direkten Weg:
 
 Es sind maximal drei ViaPunkte im DTV erlaubt.
 
-
-### Beispiele zur Ermittlung des direkten Weges
-
-![Husst-AG-Technik nast ast nest 2023-02-10](https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a0-4c45-8464-0f439754c270.png)
-
-
-|  direkter Weg | Verbindung   |Grund|
-| ------------ | -------- | -------- |
-| gültig  | NAst-4 -> Ast-1| |
-| gültig  | NAst-4 -> Ast-1 -> Ast-3| |
-| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5| |
-| gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6| |
-| gültig  | Ast-1 -> Ast-3| |
-| ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt|
-| ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke|
-| ungültig  | Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt|
-
-
-## Sortengruppen
+### Sortengruppen
 Mit der Husst Standardsortengruppe 1 "Verkaufssortengruppe Relation"
 werden alle Sorten zusammengefasst, die aufgrund von Serviceklasse, Rabattklasse und Fahrgasttyp
 untereinander austauschbar sind. 
 
-## NE-Strecken
+### NE-Strecken
 Für NE-Strecken sind andere Tarifarten vorzusehen als für reguläre Strecken.
 Die Sorten für NE-Strecken sind getrennt von den Sorten für reguläre Strecken.
 Reguläre Sorten und NE-Sorten müssen in einer Sortengruppe kombiniert werden.
@@ -78,25 +130,35 @@ Preisanteile zu einem Gesamtpreis zu kombinieren.
 
 Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 
-## weiteres Vorgehen
-* Bis zum A-Treffen Feb 2023 lassen sich keine Veränderungen erkennen, die durch die Einführung des 49-Euro-Tickets auf den DTV zukämen, deshalb haben wir die Arbeit am Modell wieder aufgenommen.
-* Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2 Version gegossen.
+### weiteres Vorgehen
+* Bis zum A-Treffen Feb 2023 lassen sich keine Veränderungen erkennen, die durch die Einführung des 49-Euro-Tickets auf den DTV zukämen, deshalb hat die AG Technik die DTV-Erweiterung wie dokumentiert beschlossen. 
+* Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2.0 Version gegossen und über Github technisch finalisiert.
 
-## ER-Diagramm
-![Husst-AG-Technik 2023-02-10](https://user-images.githubusercontent.com/28151942/220659102-68124c2c-5312-476a-ab48-c36fc60eb6c4.png)
+### ER-Diagramm
+image::https://user-images.githubusercontent.com/28151942/220659102-68124c2c-5312-476a-ab48-c36fc60eb6c4.png[ER-Diagramm DTV-Erweiterung Husst DV V3.2.0]
 
-### Alternative 1 - konsequent mit Tarifstrecken Prefix
-**_Hinweis: verworfen_**
-![Husst-AG-Technik 2023-02-10 alt-1](https://user-images.githubusercontent.com/28151942/220659239-07dd99b0-da27-4b64-b8df-18dc4abf708b.png)
-
-### Alternative 2 - konsequent mit TStrecken Prefix
+#### Alternative 1 - konsequent mit Tarifstrecken Prefix
+[%collapsible]
+====
 **_Hinweis: verworfen_**
 
+image::https://user-images.githubusercontent.com/28151942/220659239-07dd99b0-da27-4b64-b8df-18dc4abf708b.png[ER-Diagramm verworfene Alternative 1]
+====
+
+#### Alternative 2 - konsequent mit TStrecken Prefix
+[%collapsible]
+====
+**_Hinweis: verworfen_**
 Diese Variante auch ohne ID_Tarifgebiet in 
 * TStreckengleichstellungTarifart
 * TStreckenzuordnung
-![Husst-AG-Technik 2023-02-10 alt-2](https://user-images.githubusercontent.com/28151942/220659294-0369e226-f20c-461a-b61a-ca728a34c45d.png)
 
+image::https://user-images.githubusercontent.com/28151942/220659294-0369e226-f20c-461a-b61a-ca728a34c45d.png[ER-Diagramm verworfene Alternative 2]
+====
+
+#### PlantUML Quelle
+[%collapsible]
+====
 ```
 @startuml
   ' !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
@@ -295,3 +357,4 @@ Diese Variante auch ohne ID_Tarifgebiet in
   SCT				||--o{      SC
   
 @enduml
+====
