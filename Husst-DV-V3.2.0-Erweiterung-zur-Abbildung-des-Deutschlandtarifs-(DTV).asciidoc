@@ -7,7 +7,7 @@ Siehe auch https://semver.org/lang/de/[Semantic Versioning 2.0.0] (externer Link
 ## Thema: Abbildung Deutschlandtarif / Husst-DV: Tarifstrecken-Erweiterung 
 
 ### Ziel
-Erweiterung der Husst-DV zur Abbidlung von streckenbasierten Tarifsystemen. 
+Erweiterung der Husst-DV zur Abbildung von streckenbasierten Tarifsystemen. 
 Als Basis dient der Deutschlandtarif (DTV).
 Das Modell soll grundsätzlich auch weitere streckenbasierte Tarifsysteme abbilden können,
 dazu werden aber möglicherweise noch zusätzliche Erweiterungen notwendig werden, weil sich 
@@ -58,7 +58,7 @@ umgesetzt hat.
 |0
 |NE-Bf->Ast
 |NE-Bf->NAst
-|_wenn NE-Bf eine alleinigen Verkauf erlaubt_
+|_wenn NE-Bf einen alleinigen Verkauf erlaubt_
 |1
 |[NE-Bf->] Ast->Ast
 |[NE-Bf->] NAst->NAst
@@ -75,12 +75,25 @@ umgesetzt hat.
 
 #### Ermittlungsregeln
 - Aus allen möglichen Kombinationen der erlaubten Teilstreckenkombinationen, ist die kürzeste Entfernung anzubieten.
+- Es werden ggf. Gleichstellungen für die Start- und Zielpunkte angewendet und die Verbindung entsprechend aktualisiert.
 - Entweder davor oder danach ist optional eine NE-Bf Verbindung möglich.
 - Ob eine NAst/Ast->NE-Bf Teilstrecke alleine verkaufbar ist, ist an der NE-Bf Strecke definiert.
+
+#### Gleichstellung
+Behandlung von zwei oder mehr nahe bei einander liegenden Tarifpunkten als einen Tarifpunkt. 
+Für den Start- und/oder Zielpunkt können Gleichstellungen hinterlegt sein, die ab bestimmten Tarifentfernungsgrenzen 
+gelten. Es wird jeweils die Gleichstellung mit der höchsten erreichten Distanzgrenze angewendet.
+Anschließend wird die Entfernungen mit den aktualisierten Abgangs- und Zielbahnhöfen neu berechnet.
+Bei dieser neuen Entfernung ist nicht wichtig, dass die Entfernung für eine Gleichstellung noch eingehalten wird.
+
+Gleichstellungen können auf bestimmte Sorten eingeschränkt sein. Im DTV gibt es die Tarif- und die City-Gleichstellung.
+Die Tarif-Gleichstellung gilt für alle Sorten, die City-Gleichstellung schließt Zeitkarten aus. 
 
 #### Preisberechnung
 Die _Wegstrecke_in_Metern_ der Preisstufen der einzelnen Teilrelationen werden
 für die gesamte Reiseverbindung zu einer _Gesamt-Wegstrecke_in_Metern_ aufaddiert. 
+Anhand der _Gesamt-Wegstrecke_in_Metern_ werden ggf. Gleichstellungen angewendet und die finale 
+_Gesamt-Wegstrecke_in_Metern_ neu ermittelt.
 Zu dieser _Gesamt-Wegstrecke_in_Metern_ wird als passende Preisstufe diejenige gesucht, 
 deren _Wegstrecke_in_Metern_ exakt gleich oder am wenigsten größer ist, als die
 _Gesamt-Wegstrecke_in_Metern_.
