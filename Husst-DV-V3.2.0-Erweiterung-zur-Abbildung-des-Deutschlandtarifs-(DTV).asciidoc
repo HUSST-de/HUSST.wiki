@@ -115,7 +115,7 @@ image::https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a
 | gültig  | NAst-4 -> Ast-1 -> Ast-3 -> NAst-5 -> NE-Bf-6 | | Start: Ast-1 Ziel: Ast-3
 | gültig  | Ast-1 -> Ast-3 | | Start: Ast-1 Ziel: Ast-3
 | gültig  | NAst-5 -> NAst-7 | | leer
-| gültig (?) | NAst-7 -> NE-Bf-6 | falls NE-Bf-6 eine alleinige Verbindung erlaubt | keine
+| gültig (?) | NAst-7 -> NE-Bf-6 | falls NE-Bf-6 eine alleinige Verbindung erlaubt | leer
 | ungültig  | NAst-4 -> Ast-1 -> Ast-2 -> Ast-3|keine drei Ast ohne Via-Punkt |
 | ungültig  | NAst-5 -> NE-Bf-6 -> NAst-7|NE-Bf nie Mittelstrecke |
 | ungültig  | Ast-1 -> Ast-2 -> Ast-3 | keine drei Ast ohne Via-Punkt |
