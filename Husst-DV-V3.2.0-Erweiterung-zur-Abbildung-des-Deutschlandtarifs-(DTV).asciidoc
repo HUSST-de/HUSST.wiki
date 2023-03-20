@@ -105,7 +105,7 @@ Angabe einer Preisstufe ist die Verbindung im DTV nicht erlaubt.
 
 image::https://user-images.githubusercontent.com/28151942/221137583-80cb7e6f-04a0-4c45-8464-0f439754c270.png[Husst-AG-Technik nast ast nest 2023-02-10]
 
-[cols="1,3,3"]
+[cols="1,3,3,3"]
 |===
 | direkter Weg | Verbindung | Grund | zu registrierende Anstossbahnhöfe
 
