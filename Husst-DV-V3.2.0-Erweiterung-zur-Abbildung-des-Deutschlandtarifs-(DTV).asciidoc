@@ -37,13 +37,13 @@ umgesetzt hat.
 |Status|Bedeutung
 
 |Ast 
-|Anschlussbahnhof
+|Anschstoßbahnhof
 
 |HAst
-|Hauptanschlussbahnhof - für die HUSST Abbildung identisch mit Ast
+|Hauptanstoßbahnhof - für die HUSST Abbildung identisch mit Ast
 
 |NAst
-|Nichtanschlussbahnhof
+|Nichtanstoßbahnhof
 
 |NE-Bf
 |NE-Bahnhof - NE=Nichtbundeseigene Eisenbahnen
