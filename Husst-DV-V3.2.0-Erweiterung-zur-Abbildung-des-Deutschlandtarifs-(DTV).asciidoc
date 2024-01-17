@@ -149,7 +149,8 @@ Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 * Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2.0 Version gegossen und über Github technisch finalisiert.
 
 ### ER-Diagramm
-![Husst-AG-Technik 2024-01-24](https://github.com/HUSST-de/HUSST/assets/28151942/cc86f762-bb7d-47bd-b699-4fa5f155098c)[ER-Diagramm DTV-Erweiterung Husst DV V3.2.0]
+![ER-Diagramm DTV-Erweiterung Husst DV V3 5 0](https://github.com/HUSST-de/HUSST/assets/28151942/d51ce981-a604-447c-913c-1af16a91a428)
+
 
 #### Alternative 1 - konsequent mit Tarifstrecken Prefix
 [%collapsible]
