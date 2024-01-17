@@ -1,4 +1,4 @@
-Protokoll von den Arbeitstreffen der AG Technik - 10.02.2023 - Cloppenburg / 13.10.2022 - Heidelberg
+Protokoll von den Arbeitstreffen der AG Technik - (17.01.2024 online /) 10.02.2023 - Cloppenburg / 13.10.2022 - Heidelberg
 
 ## Thema: Semantische Versionierung
 Die AG-Technik beschließt, für die Version 3 die Versionierungslogik zu einer semantischen Versionierung mit MAJOR.MINOR.PATCH umzustellen.
