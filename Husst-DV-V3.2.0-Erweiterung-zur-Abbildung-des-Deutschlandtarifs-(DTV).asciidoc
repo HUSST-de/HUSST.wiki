@@ -292,9 +292,10 @@ image::https://user-images.githubusercontent.com/28151942/220659294-0369e226-f20
 				* ID_StreckencodeStart
 				* ID_StreckencodeZiel
 				* Entfernung
-					' ID_Streckenvia 
-					ID_Via
-					ID_Streckenart				
+				' ID_Streckenvia 
+				SortOrder
+				ID_Via
+				ID_Streckenart				
 			}
 			
 			entity "Streckenzuordnung"      as STRZ {
