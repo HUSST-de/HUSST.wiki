@@ -149,8 +149,7 @@ Auf dem Ausdruck sind für beide Sorten jeweils eine Produktzeile auszugeben.
 * Die beim A-Treffen Feb 2023 fertiggestellte Erweiterung der Husst Datenstruktur wird in den nächsten Tagen in eine Husst 3.2.0 Version gegossen und über Github technisch finalisiert.
 
 ### ER-Diagramm
-![ER-Diagramm DTV-Erweiterung Husst DV V3 5 0](https://github.com/HUSST-de/HUSST/assets/28151942/d51ce981-a604-447c-913c-1af16a91a428)
-
+image::https://github.com/HUSST-de/HUSST/assets/28151942/843ffd92-2ca7-402d-874c-7324765b903b[ER-Diagramm DTV-Erweiterung Husst DV V3.5.0]
 
 #### Alternative 1 - konsequent mit Tarifstrecken Prefix
 [%collapsible]
@@ -178,10 +177,10 @@ image::https://user-images.githubusercontent.com/28151942/220659294-0369e226-f20
 ====
 ```
 @startuml
-  ' !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
+  !include %getenv("KTPLANTUML")/ktLib/Themes/ktStyleHusst.puml!ktStyleHusst
 
-  title "= Husst-DV V3.2.0\nErweiterung zur Abbildung des Deutschlandtarifs"
-  footer "\n Ergebnis Arbeitstreffen 10.02.2023/13.10.2022 - Husst-AG-Technik.2023-02-10.md"
+  title "= Husst-DV V3.5\nErweiterung zur Abbildung des Deutschlandtarifs"
+  footer "\n Ergebnis Arbeitstreffen 17.01.2024/10.02.2023/13.10.2022 - Husst-AG-Technik.2024-01-17.md"
 
   'handwritten dokumentiert den Entwurfsstatus des aktuellen Vorschlags
   ' Lesbarkeit? skinparam handwritten true
