@@ -2,11 +2,14 @@
 
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 ## HUSST Arbeitstreffen Technik (neueste oben einfügen)
-### 13.10.2022 in Heidelberg und 10.02.2023 in Cloppenburg
-* [Ergebnis für Erweiterung Deutschlandtarif](Deutschlandtarifumsetzung)
 
 ### 03.08.2024 Online Arbeitstreffen
-* [Protokoll](Husst-Treffen-08.03.2024)
+* [Protokoll](Husst-Treffen-08.03.2024) 
+    * Husst V3.5.0
+    * HusstDV Personal(Geräte) Modul
+
+### 13.10.2022 in Heidelberg und 10.02.2023 in Cloppenburg
+* [Ergebnis für Erweiterung Deutschlandtarif](Deutschlandtarifumsetzung)
 
 ## HUSST Beratertag zur Version 3.0 
 Durchgeführt am 13.02.2020 in Cloppenburg
