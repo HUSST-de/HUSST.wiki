@@ -3,7 +3,7 @@ Diese Seite ist eine Sammelstelle für ToDo's die beim Erzeugen einer neuen Stru
 == Checkliste vor dem Pull-Request ==
 
 
-siehe auch [[.github/PULL_REQUEST_TEMPLATE/pull_request_template.md|https://github.com/HUSST-de/HUSST/blob/Personaldaten/.github/PULL_REQUEST_TEMPLATE/pull_request_template.md]]
+siehe auch [[.github/PULL_REQUEST_TEMPLATE/pull_request_template.md|https://github.com/HUSST-de/HUSST/blob/master/.github/PULL_REQUEST_TEMPLATE/pull_request_template.md]]
 
 
 == Checkliste vor dem Merge ==
