@@ -1,7 +1,12 @@
 Diese Seite ist eine Sammelstelle für ToDo's die beim Erzeugen einer neuen Strukturversion zu beachten sind.
 
-Checkliste vor dem Merge 
+== Checkliste vor dem Pull-Request ==
 
+
+siehe auch [[.github/PULL_REQUEST_TEMPLATE/Husst3.md|https://github.com/HUSST-de/HUSST/blob/Personaldaten/.github/PULL_REQUEST_TEMPLATE/Husst3.md]]
+
+
+== Checkliste vor dem Merge ==
 {|
 + Checkliste vor dem Merge
 ! Check !! ToDo !! Beschreibung
