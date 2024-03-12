@@ -1,0 +1,22 @@
+Diese Seite ist eine Sammelstelle für ToDo's die beim Erzeugen einer neuen Strukturversion zu beachten sind.
+
+Checkliste vor dem Merge 
+
+{|
++ Checkliste vor dem Merge
+! Check !! ToDo !! Beschreibung
+|-
+|
+| Dateinamen || alle Dateinamen enthalten die Strukturversion in Form von <nowiki>_<Major>_<Minor>_<Fix></nowiki>
+|-
+|
+| namspaces  || alle .xsd und .xsl Dateien definieren die Namespaces mit abschließender Versionsnummer: <nowiki>/<Major>_<Minor>_<Fix></nowiki>
+|-
+| 
+| Kommentare  || alle .xsd Dateien enthalten die Versionsnummer in Form von <nowiki><Major>.<Minor>.<Fix></nowiki>, die .xsl Datei in Form von <nowiki><Major>_<Minor>_<Fix></nowiki>
+|-
+|
+| VersionStruktur|| HUSST_Versorgungsdaten*.xsd, HUSST_Ergebnisdaten*.xsd enthalten eine VersionStrutur_Type Definition. Defaultwerte anpassen
+* Versionsnummern
+* Änderungsdatum
+|}
