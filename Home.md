@@ -3,6 +3,18 @@
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 ## HUSST Arbeitstreffen Technik (neueste oben einfügen)
 
+### 10.-11.10.2024 HUSST-AG-Meeting-in-Dortmund
+* [Protokoll](HUSST-AG-Meeting-in-Dortmund-10.-11.10.2024)
+   * TOP 1: HUSST 3: Parallel anbieten von DTV und Verbundtarif
+   * TOP 2: OrtspunkteTG Tabelle in HUSST 3 anpassen
+   * TOP 3: HUSST-Dokumentation mit "best practice" Beispielen (Entwurf von highQ liegt vor)
+   * TOP 4: Absicherung HUSST Ergebnisdaten (z. B. über Hashwert)
+   * TOP 5: Dynamische Attribute 
+   * TOP 6: Neue Termine
+   * TOP 7: Ortspunkte / Bediengebiete
+   * TOP 8: HUSST nach HUSST
+   * TOP 9: Offene PullRequests 
+
 ### 03.08.2024 Online Arbeitstreffen
 * [Protokoll](Husst-Treffen-08.03.2024) 
     * Husst V3.5.0
