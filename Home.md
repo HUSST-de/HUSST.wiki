@@ -3,6 +3,12 @@
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 ## HUSST Arbeitstreffen Technik (neueste oben einfügen)
 
+### 15.01.2025 HUSST-AG online
+* [Protokoll](HUSST-AG-online-15.01.2025)
+   * TOP 1: Dynamische Attribute 
+   * TOP 2: HUSST 3: Parallel anbieten von DTV und Verbundtarif
+   * TOP 3: Via-Varianten Matching
+
 ### 10.-11.10.2024 HUSST-AG-Meeting-in-Dortmund
 * [Protokoll](HUSST-AG-Meeting-in-Dortmund-10.-11.10.2024)
    * TOP 1: HUSST 3: Parallel anbieten von DTV und Verbundtarif
