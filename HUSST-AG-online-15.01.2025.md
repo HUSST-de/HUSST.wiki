@@ -21,7 +21,7 @@ die folgenden dynamische Attribute werden in den Husst-Standard aufgenommen:
   * AnzahlBerechtigungen
 * Preise
   * Drucktext
-  * Mitname.Kinder (Min/Max?)
+  * Mitnahme.Kinder (Min/Max?)
 * Preisstufen
   * Drucktext
 * Teilrelationen
