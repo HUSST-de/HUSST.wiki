@@ -3,6 +3,13 @@
 * [Texte zur Unterstützung bei Ausschreibungen](Ausschreibungsunterstützung)
 ## HUSST Arbeitstreffen Technik (neueste oben einfügen)
 
+### 19.03.2025 - HUSST-AG Cloppenburg
+* [Protokoll](HUSST-AG-19.03.2025)
+   * TOP 1: Verkaufsdaten Absicherung
+   * TOP 2: Via-Varianten Matching
+   * TOP 3: HUSST Dokumentation
+   * TOP 4: Dynamische Attribute 
+
 ### 15.01.2025 HUSST-AG online
 * [Protokoll](HUSST-AG-online-15.01.2025)
    * TOP 1: Dynamische Attribute 
