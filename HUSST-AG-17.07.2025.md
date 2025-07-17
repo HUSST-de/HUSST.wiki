@@ -15,8 +15,19 @@
 - https://github.com/HUSST-de/HUSST/pull/74
 - https://github.com/HUSST-de/HUSST/pull/75
 # Top-2: Via-Varianten Matching
+https://github.com/HUSST-de/HUSST/compare/master...Konzept-Via-Matching
 # Top-3: Stornos in HUSST Entsorgung
+- Daniela Rast (AMCON) stellt ein aktuelles Problem vor + ein Lösungskonzept
 # Top-4: HUSST Technische Doku
+- Wir sollten alle offenen Branches mergen und dann mal in den technische Doku Branch mergen um die XSD vollständig zu haben
+- Die Doku kann nun auf Linux durch ein Skript gebaut werden 
+  - Windows macht Linus noch fertig
+  - Im Script selber passiert CSS Magie, damit es links in der Doku ein schönes Dropdown Menü gibt
+- Es gibt eine CSS die nun das Styling grundlegend übernimmt - kann man aber noch anpassen
+- Offene Aufgaben
+  - Befüllen der Dokumentation
+    - Linus hat dazu eine Excel erstellt in der wir die Kapitel verteilen
+    - Das ganze wollen wir bis zu den HUSST Beratertagen fertigstellen
 # Top-6: Pentachronos
 # Top-5: Ausblick
 ## AMCON braucht HUSST Internationalisierung 
