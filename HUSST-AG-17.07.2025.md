@@ -11,6 +11,9 @@
   - Von highQ; müssen wir nochmal mit Martin Ebner gegenprüfen, was dahintersteckt:
 
 # Top-1: Git
+- https://github.com/HUSST-de/HUSST/pull/72
+- https://github.com/HUSST-de/HUSST/pull/74
+- https://github.com/HUSST-de/HUSST/pull/75
 # Top-2: Via-Varianten Matching
 # Top-3: Stornos in HUSST Entsorgung
 # Top-4: HUSST Technische Doku
