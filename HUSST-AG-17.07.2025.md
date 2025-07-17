@@ -25,6 +25,9 @@ https://github.com/HUSST-de/HUSST/compare/master...Konzept-Via-Matching
   - Im Script selber passiert CSS Magie, damit es links in der Doku ein schönes Dropdown Menü gibt
 - Es gibt eine CSS die nun das Styling grundlegend übernimmt - kann man aber noch anpassen
 - Offene Aufgaben
+  - Doppelte Datentypen (Entsorgung/Versorgung)
+  - Links vervollständigen
+    . Horst muss über jeden fehlenden Link informiert werden damit er die nachpflegen kann
   - Befüllen der Dokumentation
     - Linus hat dazu eine Excel erstellt in der wir die Kapitel verteilen
     - Das ganze wollen wir bis zu den HUSST Beratertagen fertigstellen
