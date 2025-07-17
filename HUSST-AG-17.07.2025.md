@@ -1,6 +1,6 @@
 # Top-0: Überlauf vom letzten Treffen
 - Mitnahme von Gästen; Kinder-DynAttribute aus der Tabelle (GITHUB) löschen
-- Pentachronos
+- EInbinden der Verschlüsselung in den HUSST Standard
 - Tarif.Sorte.KA.EFS.NichtUebertragbar
   - Sollten wir das umbenennen zu bspw. 'personalisieren'? Dahinter könnte man dann Regelungen entwickeln, die definieren, wie personalisiert werden darf
   - Aktuell ist Definition wie folgt:
@@ -14,3 +14,6 @@
 # Top-2: Via-Varianten Matching
 # Top-3: Stornos in HUSST Entsorgung
 # Top-4: HUSST Technische Doku
+# Top-6: Pentachronos
+# Top-5: Ausblick
+## AMCON braucht HUSST Internationalisierung 
